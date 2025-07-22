@@ -17,10 +17,10 @@ Robinhood is distributed under the GNU LGPL Licence.
 
 ## Resources
  - How to [install](https://github.com/robinhood-suite/robinhood4/wiki/Installation) RobinHood4 and setup the related tools
-
+ - Get started with RobinHood4 using [simple examples](https://github.com/phobos-storage/phobos/wiki/First-steps)
 <!-- 
 
- - Get started with Phobos using [simple examples](https://github.com/phobos-storage/phobos/wiki/First-steps)
+ 
  - Understand the Phobos' [configuration](https://github.com/phobos-storage/phobos/wiki/Configure-Phobos)
  - Check the [store commands](https://github.com/phobos-storage/phobos/wiki/Store-commands) and the [admin commands](https://github.com/phobos-storage/phobos/wiki/Admin-commands)
  - For a more [advanced usage](https://github.com/phobos-storage/phobos/wiki/Advanced-usage) of Phobos, including commands, concepts or configuration
