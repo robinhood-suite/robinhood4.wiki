@@ -17,7 +17,7 @@ Robinhood is distributed under the GNU LGPL Licence.
 
 ## Resources
  - How to [install](https://github.com/robinhood-suite/robinhood4/wiki/Installation) RobinHood4 and setup the related tools
- - Get started with RobinHood4 using [simple examples](https://github.com/phobos-storage/phobos/wiki/First-steps)
+ - Get started with RobinHood4 using [simple examples](https://github.com/robinhood-suite/robinhood4/wiki/First-steps)
 <!-- 
 
  
