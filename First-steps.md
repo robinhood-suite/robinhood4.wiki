@@ -1,6 +1,4 @@
-# Using RobinHood4
-
-## Synchronizing metadata
+# Synchronizing metadata
 
 With the RobinHood4 suite installed and MongoDB database ready, you can start mirroring your POSIX filesystem to a database.
 
@@ -26,7 +24,7 @@ $ mongo test_database --quiet --eval "db.entries.find()"
 This will call the `mongo` command on the `test_database` database, and execute the `db.entries.find()` command on it.
 This basically tells Mongo to print out all information available in the `entries` collection of the database (which contains the mirrored metadata from the `test_dir` directory).
 
-## Querying the mirror system
+# Querying the mirror system
 
 You can now querry this mirror system using the `rbh-find` command (which is a close clone of [GNU's find](https://man7.org/linux/man-pages/man1/find.1.html) command) and the URI of the same database:
 ```
