@@ -15,6 +15,16 @@ Robinhood is distributed under the GNU LGPL Licence.
  - Extra-fast 'find' clone.
  - Aware of Lustre OSTs and pools.
 
+
+## General architecture
+
+The RobinHood4 tool suite is articulated around 2 components: tools and plugins.
+
+There are currently 7 tools available, with more being developed.  
+<img width="441" height="271" alt="RBH4_architecture" src="https://github.com/user-attachments/assets/c1604494-900e-43da-90d5-08be317bb203" />
+
+To refer to your system resources, all tools use at least one URI. Check the [[Major concepts]] section for more information about them.
+
 ## Resources
  - How to [install](https://github.com/robinhood-suite/robinhood4/wiki/Installation) RobinHood4 and setup the related tools
  - Get started with RobinHood4 using [simple examples](https://github.com/robinhood-suite/robinhood4/wiki/First-steps)
