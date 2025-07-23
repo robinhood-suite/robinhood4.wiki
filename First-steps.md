@@ -46,4 +46,4 @@ rbh-find rbh:mongo:test_database -type f    # Only print 'files'
 
 And you completed your first steps with RobinHood4!
 
-To get more insights into what it allows you to do, check the [[Advanced usage]] section.
+To get more insights into what it allows you to do, check the [[Tools]] section.
