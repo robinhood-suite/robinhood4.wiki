@@ -152,3 +152,89 @@ All additional predicates defined by the plugins are specified in the command's 
 ```
 rbh-find --help lustre    # To print all Lustre-defined predicates
 ```
+
+# `rbh-report`
+
+To get a list of files that match certain criteria, you can use `rbh-find`, but to agglomerate information and get statistics about your system's usage, `rbh-report` is the better tool. It will take in the URI of your mirror system, and an `--output` parameter that specifies how data should be agglomerated.
+
+For instance, you can retrieve the total `statx.size` of the entries in your mirror, the maximum `statx.size` and the average `statx.size` all in one command:
+```
+$ rbh-report rbh:mongo:test --output "sum(statx.size),max(statx.size),avg(statx.size)"
+ sum(statx.size) | max(statx.size) | avg(statx.size) 
+-----------------------------------------------------
+            8192 |            4096 |            2730
+```
+
+By default, all the entries are grouped into a single one, but if you want information about different categories, you can use the `--group-by` option and specify on what data should the groups be done. For instance, show the same information as above, but differentiate between files and directories:
+```
+$ rbh-report rbh:mongo:test --group-by "statx.type" --output "sum(statx.size),max(statx.size),avg(statx.size)"
+ statx.type || sum(statx.size) | max(statx.size) | avg(statx.size) 
+-------------------------------------------------------------------
+  directory ||            4096 |            4096 |            4096 
+       file ||            4096 |            2048 |            1024 
+```
+
+You can also group on multiple values, for instance on `statx.type` and `statx.uid` to show per information per user and per file type.
+
+# `rbh-info`
+
+If you handle multiple mirror system or want to get more information about the different plugins of RobinHood4, use the `rbh-info` tool. It can show you the list of installed plugins, how other tools can interact with them, and more general information about the mirror systems, like the number of entries or its actual size.
+```
+$ rbh-info -l
+List of installed backends:
+- posix
+- mongo
+$ rbh-info mongo
+Capabilities of mongo:
+- filter: rbh-find [source]
+- synchronisation: rbh-sync [source]
+- update: rbh-sync [target]
+- branch: rbh-sync [source for partial processing]
+$ rbh-info rbh:mongo:test --count --size
+3
+2.08 KB
+```
+
+# Retention
+
+The last 2 tools are part of the retention feature, which currently only works for POSIX filesystems. It allows you to set a retention date on entries, which is then converted by `rbh-sync` or `rbh-fsevents` to an expiration date. With this, certain actions like archival or removal can be automatically done when entries expire.
+
+The retention date given can be an absolute one, i.e. 03/04/2025 at 3PM, or a relative one, i.e. 3 days after the entry's last modification.
+
+The retention logic applied is different between regular files and directories. For files, if an entry expires, we simply act upon it (archival, removal, ...). However for directories, we first check its content to see if any file or directory in it has been modified more recently. If that is the case, and this modification time + the retention date set on the initial directory is farther from the current date, then we move back the expiration date of the directory.
+
+Effectively, that means an expiration date set on a directory applies to its whole content, but not in such a way that each entry in that directory has a expiration date set.
+
+The two tools associated with this feature are:
+ * The `rbh-retention` tool, which allows you and regular users to set a retention date on entries, see them, and see their expiration date.
+```
+$ rbh-retention test_file
+'/mnt/lustre/test_file' has no retention date set
+$ rbh-retention test_file 3PM
+$ rbh-retention test_file
+'/mnt/lustre/test_file' is set to expire on 'Wed Jul 23 15:00:00 UTC 2025'
+```
+
+ * The `rbh-update-retention` tool, which allows you to update the expiration date of directories based on the retention logic explained above.
+```
+$ mkdir test
+$ touch test/test_file
+$ rbh-retention test "30 seconds" --relative
+$ rbh-sync rbh:retention:test rbh:mongo:test3
+
+$ sleep 10
+$ touch -m test/test_file 
+$ rbh-sync rbh:retention:test rbh:mongo:test3
+
+$ rbh-update-retention rbh:mongo:test3 test
+Directory '/' expiration date is set to 'Wed Jul 23 13:54:14 2025'
+The last accessed file in it was accessed on 'Wed Jul 23 13:54:24 UTC 2025'
+Expiration of the directory should occur '+30' seconds after it's last usage
+Changing the expiration date of '/' to 'Wed Jul 23 13:54:54 UTC 2025'
+
+$ sleep 30
+$ rbh-update-retention rbh:mongo:test3 test
+Directory '/' expiration date is set to 'Wed Jul 23 13:54:54 2025'
+The last accessed file in it was accessed on 'Wed Jul 23 13:54:24 UTC 2025'
+Directory '/' has expired
+```
