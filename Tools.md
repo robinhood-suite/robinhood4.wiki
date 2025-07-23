@@ -1,4 +1,4 @@
-In this section we describe what the different tools of the RobinHood4 suite can provide you and how to use them.
+In this section we describe what the different tools of the RobinHood4 suite can provide and and how to use them.
 
 # General architecture
 
@@ -7,12 +7,30 @@ The RobinHood4 tool suite is articulated around 2 components: tools and plugins.
 There are currently 6 tools available, with more being developped.  
 <img width="597" height="399" alt="image" src="https://github.com/user-attachments/assets/0df69273-fdeb-45d9-b055-b8d61562edfa" />
 
+To refer to your system resources, all tools use at least one URI.
+
+# Uniform Resource Identifier
+
+One of the major concept of each tool's usage is the [URIs](https://datatracker.ietf.org/doc/html/rfc3986), which identify resources to act upon.
+
+For RobinHood, they are mainly composed of the `rbh` scheme and a query dependant on the `plugin` being used and a location within it.
+Here are examples of valid URIs for RobinHood4:
+```
+rbh:posix:/tmp
+rbh:lustre:/mnt/lustre/
+rbh:mongo:blob
+rbh:mpi-file:dummy
+```
+
+The location is these correspond to what we call a `mount point`. All entries under it will be examined, and every path, name or plugin-related information will be based around that mount point. For instance, if you a file `test` in the `/tmp` directory, and synchronize that directory, the entry `test` in your mirror system will have its path recorded as `/test`, and not `/tmp/test`.
+
 # `rbh-sync`
 
 As shown in the [[First Steps]] section, `rbh-sync` allows you to synchronize a storage system's metadata to a mirror system. It is done by first iterating through each entry in the source system, and then inserting each entry in the destination mirror.
 
-The tool requires two URIs to work: a source system from which to examine and extract metadata from, and a destination system in which to copy the metadata. Therefore, you must use a system which can be read from as source, and a system that can be written to as destination. They can be the same one (for instance to do a snapshot of the Mongo database), but are generally a storage system and a database (for instance a POSIX system to a Mongo database). Check the [URI](#Uniform-Resource-Identifier) for more information about how they work. 
+The tool requires two URIs to work: a source system from which to examine and extract metadata from, and a destination system in which to copy the metadata. Therefore, you must use a system which can be read from as source, and a system that can be written to as destination. They can be the same one (for instance to do a snapshot of the Mongo database), but are generally a storage system and a database (for instance a POSIX system to a Mongo database).
 
+<!--
 By default, if an error occurs during an entry-related operation (i.e. not memory management or command usage), a log is outputted and the error is skipped over, so as to not stop a potentially long synchronization of a large system. This behaviour can however be changed by using the `--no-skip` flag, so that the command fails at the first error encountered.
 ```
 $ touch blob
@@ -54,6 +72,7 @@ $ mongo test2 --quiet --eval "db.entries.find()"
 { "_id" : BinData(0,"AQCBAAAA5fkGAAAAAACLrJDr"), "xattrs" : { "nb_children" : NumberLong(0) }, "ns" : [ { "parent" : BinData(0,""), "name" : "", "xattrs" : { "path" : "/" } } ] }
 ```
 More information is available on the fields that can activated/deactivated in the tool's helper.
+-->
 
 # `rbh-fsevents`
 
@@ -97,15 +116,39 @@ rbh-fsevents src:lustre:lustre-MDT0000 rbh:mongo:test
                                        <----sink---->
 ```
 
-# Uniform Resource Identifier
+# `rbh-find`
 
-One of the major concept of each tool's usage is the [URIs](https://datatracker.ietf.org/doc/html/rfc3986), which identify resources to act upon.
-
-For RobinHood, they are mainly composed of the `rbh` scheme and a query dependant on the `plugin` being used and a location within it.
-Here are examples of valid URIs for RobinHood4:
+After populating your mirror system, you are now able to query entries in it and filter them. This is done with `rbh-find` tool. It takes a URI pointing to the mirror system, will iterate through every entry, and do an action of each. By default, it will simply print the path of each entry (respective to the mount point used for synchronization/update of course).
 ```
-rbh:posix:/tmp
-rbh:lustre:/mnt/lustre/
-rbh:mongo:blob
-rbh:mpi-file:dummy
+$ ls test_dir
+a  b
+$ rbh-sync rbh:posix:test_dir rbh:mongo:test
+$ rbh-find rbh:mongo:test
+/a
+/b
+/
+```
+
+To filter entries, you can use predicates which can take arguments, and to do more than just print the path, you can specify actions. Overall, this command is a close twin of [GNU's find](https://man7.org/linux/man-pages/man1/find.1.html) command, so unless stated otherwise in the command's helper, every predicate or action GNU's find allows is allowed by RobinHood4 `rbh-find`.
+```
+[root@vm0 lustre]# rbh-find rbh:mongo:test -type f
+/b
+/a
+[root@vm0 lustre]# rbh-find rbh:mongo:test -type f -printf "%p %t\n"
+/a Wed Jul 23 11:19:04 2025
+/b Wed Jul 23 11:20:42 2025
+```
+
+A major difference with GNU's find though is that `rbh-find` can handle per-plugin predicates, meaning that if a plugin records a new type of information and defines how to filter it, then it is usable by `rbh-find`:
+```
+$ touch test_entry
+$ lfs hsm_archive test_entry
+$ rbh-sync rbh:lustre:. rbh:mongo:test2
+$ rbh-find rbh:mongo:test2 -hsm-state archived
+/test_entry
+```
+
+All additional predicates defined by the plugins are specified in the command's helper when given that plugin:
+```
+rbh-find --help lustre    # To print all Lustre-defined predicates
 ```
