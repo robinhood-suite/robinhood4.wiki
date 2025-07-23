@@ -11,6 +11,8 @@ There are currently 6 tools available, with more being developped.
 
 As shown in the [[First Steps]] section, `rbh-sync` allows you to synchronize a storage system's metadata to a mirror system. It is done by first iterating through each entry in the source system, and then inserting each entry in the destination mirror.
 
+The tool requires two URIs to work: a source system from which to examine and extract metadata from, and a destination system in which to copy the metadata. Therefore, you must use a system which can be read from as source, and a system that can be written to as destination. They can be the same one (for instance to do a snapshot of the Mongo database), but are generally a storage system and a database (for instance a POSIX system to a Mongo database). Check the [URI](#Uniform-Resource-Identifier) for more information about how they work. 
+
 By default, if an error occurs during an entry-related operation (i.e. not memory management or command usage), a log is outputted and the error is skipped over, so as to not stop a potentially long synchronization of a large system. This behaviour can however be changed by using the `--no-skip` flag, so that the command fails at the first error encountered.
 ```
 $ touch blob
@@ -52,6 +54,48 @@ $ mongo test2 --quiet --eval "db.entries.find()"
 { "_id" : BinData(0,"AQCBAAAA5fkGAAAAAACLrJDr"), "xattrs" : { "nb_children" : NumberLong(0) }, "ns" : [ { "parent" : BinData(0,""), "name" : "", "xattrs" : { "path" : "/" } } ] }
 ```
 More information is available on the fields that can activated/deactivated in the tool's helper.
+
+# `rbh-fsevents`
+
+If you want to mirror a system's metadata, you must first go through each entry in it, and copy its information into the mirror; that's the goal of `rbh-sync`. However, when done, you only have a snapshot of the system, and it most likely has already changed since the synchronization ended. Even more, the first entry synchronized may have already changed by the time the second one is synchronized.
+
+In this case, you're left with two options: synchronizing again, which has the same issues, or using `rbh-fsevents`. This tool allows you to update a mirror system using events recorded by the original system. Using these, you can have an up-to-date mirror, and accurately know the system's usage and apply politics.
+
+The tool requires 2 URIs: one from which to read events, and another containing the entries to update. It is also divided in 3 parts.
+
+## The source
+
+This is where the events are retrieved from. Currently, only two plugins have readable source events: the Hestia events and the Lustre changelogs. In both cases, the tool reads each event from the source, convert them to a new entry (according to the information the event provides), and sends the entry to the next part of the tool.
+
+The source from which to read events should be specified to the tool with a URI, but with a special schema `src`, since they aren't events created by RobinHood4:
+```
+# Note here the `src` scheme of the first URI
+rbh-fsevents src:lustre:lustre-MDT0000 rbh:mongo:test
+             <--------source--------->
+```
+
+## The enrichment
+
+When an event is read from the source, it may not have all the information about the new entry. For instance, a Lustre changelog can tell a file has been updated, but it won't say when or its new size. We therefore need a way to retrieve this information, and that's with the enrichment of the entry.
+
+As it examines events, the source will also specify a list of values to `enrich` (i.e. retrieve), so that the enrichment part can fetch these information, and only the necessary ones. It can then update the entry the source created with the additional information. At this point, this new entry is a perfect replica of the original's metadata, and it can be transferred to the third component of the tool.
+
+To enrich events read from the source, you must use the `--enrich` option, and give it a URI corresponding to the system holding the entries the events are about. For instance, for Lustre changelogs, you may give the URI corresponding to the Lustre mount point. The enrichment is not mandatory for the tool to work, but it is if you try to update entries in a RobinHood4 backend.
+```
+# Note here the `--enrich` with a URI to the Lustre mount point
+rbh-fsevents src:lustre:lustre-MDT0000 --enrich rbh:lustre:/mnt/lustre rbh:mongo:test
+                                       <----------enrichment--------->
+```
+
+## The sink
+
+After reading events and enriching them, the tool can finally update the entries in the destination system with its sink component. However, it is not necessary that the destination already know about all the entries being updated, if the entry doesn't exist in it, it will simply be created. For instance, if a creation event is detected, it most likely doesn't exist in the destination system, and so it will also be created.
+
+The sink is given as URI to the tool, and corresponds to the second mandatory URI:
+```
+rbh-fsevents src:lustre:lustre-MDT0000 rbh:mongo:test
+                                       <----sink---->
+```
 
 # Uniform Resource Identifier
 
