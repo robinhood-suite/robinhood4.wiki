@@ -1,0 +1,45 @@
+In this section we describe the different plugins available in RobinHood4 and their categorization.
+
+# Plugins
+
+There are currently 5 plugins available for use in RobinHood4:
+ * POSIX
+ * Mongo
+ * S3
+ * MPI File
+ * Hestia (deprecated)
+
+## POSIX
+
+The POSIX plugin handles POSIX filesystems. It is a read-only plugin, and will retrieve the following information for each entry:           
+ * For all entries:                                                                                     
+   * statx information:                   
+     * access time, creation time, change time, modify time:                    
+       * seconds                                                                                
+       * nanoseconds                                                            
+     * block size                                                               
+     * number of blocks                                                         
+     * device and rdevices numbers:                                             
+       * major                                                                  
+       * minor                                                                  
+     * group ID                                                                 
+     * user ID                                                                  
+     * inode number                                                             
+     * mode and type                                                            
+     * number of links                                                          
+     * size                                                                     
+   * name                                                                       
+   * path from the mount point                                     
+   * extended attributes                                                        
+ * For symbolic links:                                                          
+   * link's target
+ * For directories:
+   * number of children
+
+## Mongo
+
+This plugin handles the connection to the database of choice for RobinHood4. It is a read/write plugin, and won't add any information when reading from it.
+
+## S3
+
+This plugin handles the connection to an S3 object store. It is a read-only plugin, 
