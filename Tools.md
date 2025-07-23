@@ -40,7 +40,18 @@ $ mongo --quiet test2 --eval "db.entries.count()"
 1
 ```
 
-When synchronizing an entry, all of the plugin-relevant metadata is retrieved, but this can be changed by using the `--field` option and specifying the fields to add or remove.
+When synchronizing an entry, all of the plugin-relevant metadata is retrieved, but this can be changed by using the `--field` option and specifying the fields to add or remove. For instance, for the POSIX plugin, we retrieve by default all [statx](https://man7.org/linux/man-pages/man2/statx.2.html) information, the [extended attributes](https://man7.org/linux/man-pages/man7/xattr.7.html) and a few miscellaneous information.
+To change this, you can set or unset some fields with `--field [+-]FIELD`, with `FIELD` the field to add or remove.
+```
+$ rbh-sync rbh:posix:doc rbh:mongo:test1
+$ mongo test1 --quiet --eval "db.entries.find()"
+{ "_id" : BinData(0,"AQCBAAAA5fkGAAAAAACLrJDr"), "statx" : { "atime" : { "sec" : NumberLong(1753263439), "nsec" : 574212367 }, "blksize" : 4096, "blocks" : NumberLong(0), "btime" : { "sec" : NumberLong(1753263439), "nsec" : 574212367 }, "ctime" : { "sec" : NumberLong(1753263439), "nsec" : 574212367 }, "dev" : { "major" : 252, "minor" : 2 }, "gid" : 1001, "ino" : NumberLong(457189), "mode" : 509, "mtime" : { "sec" : NumberLong(1753263439), "nsec" : 574212367 }, "nlink" : 2, "rdev" : { "major" : 0, "minor" : 0 }, "size" : NumberLong(6), "type" : 16384, "uid" : 1001 }, "xattrs" : { "nb_children" : NumberLong(0) }, "ns" : [ { "parent" : BinData(0,""), "name" : "", "xattrs" : { "path" : "/" } } ] }
+
+$ rbh-sync rbh:posix:doc rbh:mongo:test2 --field -statx
+$ mongo test2 --quiet --eval "db.entries.find()"
+{ "_id" : BinData(0,"AQCBAAAA5fkGAAAAAACLrJDr"), "xattrs" : { "nb_children" : NumberLong(0) }, "ns" : [ { "parent" : BinData(0,""), "name" : "", "xattrs" : { "path" : "/" } } ] }
+```
+More information is available on the fields that can activated/deactivated in the tool's helper.
 
 # Uniform Resource Identifier
 
