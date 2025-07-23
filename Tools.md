@@ -1,29 +1,5 @@
 In this section we describe what the different tools of the RobinHood4 suite can provide and and how to use them.
 
-# General architecture
-
-The RobinHood4 tool suite is articulated around 2 components: tools and plugins. We will only talk about the tools in this section, but you can check the [[Plugins]] section for more information about the other half of RobinHood4.
-
-There are currently 7 tools available, with more being developed.  
-<img width="441" height="271" alt="RBH4_architecture" src="https://github.com/user-attachments/assets/c1604494-900e-43da-90d5-08be317bb203" />
-
-To refer to your system resources, all tools use at least one URI.
-
-# Uniform Resource Identifier
-
-One of the major concept of each tool's usage is the [URIs](https://datatracker.ietf.org/doc/html/rfc3986), which identify resources to act upon.
-
-For RobinHood, they are mainly composed of the `rbh` scheme and a query dependant on the `plugin` being used and a location within it.
-Here are examples of valid URIs for RobinHood4:
-```
-rbh:posix:/tmp
-rbh:lustre:/mnt/lustre/
-rbh:mongo:blob
-rbh:mpi-file:dummy
-```
-
-The location is these correspond to what we call a `mount point`. All entries under it will be examined, and every path, name or plugin-related information will be based around that mount point. For instance, if you a file `test` in the `/tmp` directory, and synchronize that directory, the entry `test` in your mirror system will have its path recorded as `/test`, and not `/tmp/test`.
-
 # `rbh-sync`
 
 As shown in the [[First Steps]] section, `rbh-sync` allows you to synchronize a storage system's metadata to a mirror system. It is done by first iterating through each entry in the source system, and then inserting each entry in the destination mirror.
