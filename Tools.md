@@ -4,7 +4,7 @@ In this section we describe what the different tools of the RobinHood4 suite can
 
 The RobinHood4 tool suite is articulated around 2 components: tools and plugins. We will only talk about the tools in this section, but you can check the [[Plugins]] section for more information about the other half of RobinHood4.
 
-There are currently 6 tools available, with more being developed.  
+There are currently 7 tools available, with more being developed.  
 <img width="441" height="271" alt="RBH4_architecture" src="https://github.com/user-attachments/assets/c1604494-900e-43da-90d5-08be317bb203" />
 
 To refer to your system resources, all tools use at least one URI.
