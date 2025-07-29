@@ -50,16 +50,26 @@ This plugin handles the connection to an S3 object store. It is a read-only plug
 
 ## MPI File
 
-This plugin handles the use of `.mpi` files which are files understood by the tools of the [mpiFileUtils suite](https://mpifileutils.readthedocs.io/en/latest/tools.html). It is a read/write plugin, but can only handle the following information:
- * For all entries:                                                                                     
-   * statx information:                   
-     * access time, change time, modify time:                    
-       * seconds                                                                                
-       * nanoseconds                                                                 
-     * group ID                                                                 
-     * user ID                                                                   
-     * mode and type                                                            
-     * number of links                                                          
-     * size                                                                     
-   * name                                                                       
-   * path from the mount point         
+This plugin handles the use of `.mpi` files which are files understood by the tools of the [mpiFileUtils suite](https://mpifileutils.readthedocs.io/en/latest/tools.html). It is a read/write plugin, but can only handle the following information for all entries:                                                             
+ * statx information:                   
+   * access time, change time, modify time:                    
+     * seconds                                                                                
+     * nanoseconds                                                                 
+   * group ID                                                                 
+   * user ID                                                                   
+   * mode and type                                                            
+   * number of links                                                          
+   * size                                                                     
+ * name                                                                       
+ * path from the mount point         
+
+## Hestia
+
+This plugin handles the Hestia object store, developped as part of the [IO-SEA European Project](https://exascale-projects.eu/project/io-sea/). It is a read-only plugin, and retrieves the following information for each entry:
+ * statx information:
+   * access time, creation time, change time, modification time:
+     * seconds
+   * size
+ * name (also used as path)
+ * tier
+ * user attributes
