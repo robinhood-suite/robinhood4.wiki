@@ -1,6 +1,4 @@
-In this section we describe the different plugins available in RobinHood4 and their categorization.
-
-# Plugins
+In this section we describe the different plugins available in RobinHood4, their categorization and extensions.
 
 There are currently 5 plugins available for use in RobinHood4:
  * POSIX
