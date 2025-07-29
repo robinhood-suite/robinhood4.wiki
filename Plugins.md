@@ -42,4 +42,26 @@ This plugin handles the connection to the database of choice for RobinHood4. It 
 
 ## S3
 
-This plugin handles the connection to an S3 object store. It is a read-only plugin, 
+This plugin handles the connection to an S3 object store. It is a read-only plugin, and retrieves the following information for each entry:
+ * name
+ * bucket
+ * path (as `<bucket>/<name>`)
+ * modification time
+ * size
+ * user attributes
+
+## MPI File
+
+This plugin handles the use of `.mpi` files which are files understood by the tools of the [mpiFileUtils suite](https://mpifileutils.readthedocs.io/en/latest/tools.html). It is a read/write plugin, but can only handle the following information:
+ * For all entries:                                                                                     
+   * statx information:                   
+     * access time, change time, modify time:                    
+       * seconds                                                                                
+       * nanoseconds                                                                 
+     * group ID                                                                 
+     * user ID                                                                   
+     * mode and type                                                            
+     * number of links                                                          
+     * size                                                                     
+   * name                                                                       
+   * path from the mount point         
