@@ -28,7 +28,7 @@ To refer to your system resources, all tools use at least one URI. Check the [[M
 ## Resources
  - How to [install](https://github.com/robinhood-suite/robinhood4/wiki/Installation) RobinHood4 and setup the related tools
  - Get started with RobinHood4 using [simple examples](https://github.com/robinhood-suite/robinhood4/wiki/First-steps)
- - Learn more about each [[Tools]] and the [[Plugins]] to use them with
+ - Learn more about each [[Tools]] and the [[Plugins and Extensions]] to use them with
 <!-- 
 
  
