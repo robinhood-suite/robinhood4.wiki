@@ -38,7 +38,7 @@ The POSIX plugin handles POSIX filesystems. It is a read-only plugin, and will r
 
 ## Mongo
 
-This plugin handles the connection to the database of choice for RobinHood4. It is a read/write plugin, and won't add any information when reading from it.
+This plugin handles the connection to the database of choice for RobinHood4. It is a read/write plugin, and will simply read from the database specified in a `URI`. It won't add information to what is read.
 
 ## S3
 
