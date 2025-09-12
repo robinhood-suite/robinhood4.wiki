@@ -29,10 +29,11 @@ To refer to your system resources, all tools use at least one URI. Check the [[M
  - How to [install](https://github.com/robinhood-suite/robinhood4/wiki/Installation) RobinHood4 and setup the related tools
  - Get started with RobinHood4 using [simple examples](https://github.com/robinhood-suite/robinhood4/wiki/First-steps)
  - Learn more about each [[Tools]] and the [[Plugins and Extensions]] to use them with
+ - Understand RobinHood4's [[Configuration File]]
 <!-- 
 
  
- - Understand the Phobos' [configuration](https://github.com/phobos-storage/phobos/wiki/Configure-Phobos)
+
  - Check the [store commands](https://github.com/phobos-storage/phobos/wiki/Store-commands) and the [admin commands](https://github.com/phobos-storage/phobos/wiki/Admin-commands)
  - For a more [advanced usage](https://github.com/phobos-storage/phobos/wiki/Advanced-usage) of Phobos, including commands, concepts or configuration
  - If you have questions and need answers, check the [Troubleshoot](https://github.com/phobos-storage/phobos/wiki/Troubleshoot)
