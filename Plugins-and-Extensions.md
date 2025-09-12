@@ -75,7 +75,7 @@ They are:
 
 ### Retention
 
-The Retention extension for POSIX is focused on the retention feature of RobinHood4. It will retrieve the retention attribute set as an extended attribute on each entry, and calculate the expiration date associated with that entry. For more information, check out the [[Retention]] section.
+The Retention extension for POSIX is focused on the retention feature of RobinHood4. It will retrieve the retention attribute set as an extended attribute on each entry, and calculate the expiration date associated with that entry. For more information, check out the [Retention](https://github.com/robinhood-suite/robinhood4/wiki/Tools#retention) section.
 
 ### Iterators
 
