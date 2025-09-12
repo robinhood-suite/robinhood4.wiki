@@ -1,6 +1,6 @@
 In this section we describe the different plugins available in RobinHood4, their categorization and extensions.
 
-There are currently 5 plugins available for use in RobinHood4:
+There are currently 5 plugins available for use in RobinHood4, with some having extensions:
  * POSIX
  * Mongo
  * S3
