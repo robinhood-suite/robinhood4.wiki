@@ -30,12 +30,13 @@ To refer to your system resources, all tools use at least one URI. Check the [[M
  - Get started with RobinHood4 using [simple examples](https://github.com/robinhood-suite/robinhood4/wiki/First-steps)
  - Learn more about each [[Tools]] and the [[Plugins and Extensions]] to use them with
  - Understand RobinHood4's [[Configuration File]]
+ - Check the [advanced usage](https://github.com/phobos-storage/phobos/wiki/Advanced-usage) section to get better results out of RobinHood4
 <!-- 
 
  
 
- - Check the [store commands](https://github.com/phobos-storage/phobos/wiki/Store-commands) and the [admin commands](https://github.com/phobos-storage/phobos/wiki/Admin-commands)
- - For a more [advanced usage](https://github.com/phobos-storage/phobos/wiki/Advanced-usage) of Phobos, including commands, concepts or configuration
+
+
  - If you have questions and need answers, check the [Troubleshoot](https://github.com/phobos-storage/phobos/wiki/Troubleshoot)
  - To get familiarized with Phobos and exercise yourself, check the [Examples and exercises](https://github.com/phobos-storage/phobos/wiki/Examples-and-exercises)
  - If you are a developer and want to start contributing to Phobos, see the [Developer Quickstart](https://github.com/phobos-storage/phobos/wiki/Developer-Quickstart)
