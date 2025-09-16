@@ -31,13 +31,14 @@ To refer to your system resources, all tools use at least one URI. Check the [[M
  - Learn more about each [[Tools]] and the [[Plugins and Extensions]] to use them with
  - Understand RobinHood4's [[Configuration File]]
  - Check the [[Improve Performance]] section to get better results out of RobinHood4
+ - If you have questions and need answers, check the [[Troubleshoot]]
 <!-- 
 
  
 
 
 
- - If you have questions and need answers, check the [Troubleshoot](https://github.com/phobos-storage/phobos/wiki/Troubleshoot)
+ 
  - To get familiarized with Phobos and exercise yourself, check the [Examples and exercises](https://github.com/phobos-storage/phobos/wiki/Examples-and-exercises)
  - If you are a developer and want to start contributing to Phobos, see the [Developer Quickstart](https://github.com/phobos-storage/phobos/wiki/Developer-Quickstart)
  - For more information about where Phobos can be used and with which front-end, check the [Front-ends](https://github.com/phobos-storage/phobos/wiki/Front-ends)
