@@ -34,4 +34,4 @@ To refer to your system resources, all tools use at least one URI. Check the [[M
  - If you have questions and need answers, check the [[Troubleshoot]]
  - If you are a developer and want to start contributing to RobinHood4, see the [[Developer Quickstart]]
  - To get familiarized with RobinHood4, check the [[Examples]]
- - Finally, check the [[Roadmap]] section for information about our next development plans and the [designs directory](https://github.com/robinhood-suite/robinhood4/tree/main/designs)
+ - Finally, check the [[Roadmap]] section for information about our next development plans and the [designs directory](https://github.com/robinhood-suite/robinhood4/tree/main/designs) for their implementation plans
