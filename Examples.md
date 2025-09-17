@@ -91,3 +91,33 @@ rbh-find rbh:mongo:blob2 -mdt-count 2 -or -type d
 /
 /b
 ```
+
+# `rbh-report`
+
+Using the `blob` database created earlier, we can get the following with `rbh-report`:
+```
+rbh-report rbh:mongo:blob --group-by "statx.type" --output "max(statx.size)"
+ statx.type || max(statx.size) 
+-------------------------------
+  directory ||              33 
+       file ||              30 
+
+rbh-report rbh:mongo:blob --group-by "statx.type" --output "max(statx.size),sum(statx.size)"
+ statx.type || max(statx.size) | sum(statx.size) 
+-------------------------------------------------
+  directory ||              33 |              39 
+       file ||              30 |              30 
+
+rbh-report rbh:mongo:blob --group-by "statx.type,statx.size" --output "avg(statx.size)"
+ statx.type | statx.size || avg(statx.size) 
+--------------------------------------------
+  directory |          6 ||               6 
+  directory |         33 ||              33 
+       file |          0 ||               0 
+       file |         30 ||              30 
+
+rbh-report rbh:mongo:blob --output "max(statx.size)" -type f
+ max(statx.size) 
+-----------------
+              30 
+```
