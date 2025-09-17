@@ -33,6 +33,7 @@ To refer to your system resources, all tools use at least one URI. Check the [[M
  - Check the [[Improve Performance]] section to get better results out of RobinHood4
  - If you have questions and need answers, check the [[Troubleshoot]]
  - If you are a developer and want to start contributing to RobinHood4, see the [[Developer Quickstart]]
+ - To get familiarized with RobinHood4, check the [[Examples]]
 <!-- 
 
  
@@ -40,6 +41,6 @@ To refer to your system resources, all tools use at least one URI. Check the [[M
 
 
  
- - To get familiarized with Phobos and exercise yourself, check the [Examples and exercises](https://github.com/phobos-storage/phobos/wiki/Examples-and-exercises)
+
  - Finally, check the [Roadmap](https://github.com/phobos-storage/phobos/wiki/Roadmap) section for information about our next development plans, but also, if you want to understand some of our design choices and plans, check the [doc](https://github.com/cea-hpc/phobos/tree/master/doc) directory in the source tree, which contains various documentation on the configuration format and design.
 -->
