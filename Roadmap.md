@@ -2,18 +2,12 @@ This page recapitulates our plan for the future of RobinHood4, in order of imple
 
 | Project  | Description  | Status  |
 |---|---|---|
-| Policy Engine | implement a mechanism for equal partitioning of requests between devices         | done        |
-| Locate with compatibility check | check at locate if a host has compatible devices for the media the object is on  | done        |
-| Deprecated stats                | retrieve information about the number of deprecated objects on a medium          | design      |
-| Extent migration                | migrate extents from one medium to another                                       | done        |
-| Repack/cleanup                  | complete deletion of an object and its extent from the system and media          | done        |
-| Tape Library Controller         | controller for interactions with a tape library                                  | done        |
-| Multi-library support           | support multiple libraries in a single Phobos instance                           | done        |
-| Erasure Coding                  | implementation of an Erasure Coding storage layout                               | done        |
-| Grouped put                     | group multiple put requests into a single one and optimize medium usage          | not started |
-| Auto tags                       | have a pool of untagged tapes that can be selected and tagged when the number of available/usable tapes of a given tag drops to 0  | not started |
-| Mandatory tagging               | define a set of tags that must be specified at put (manage communities of users) | not started |
-| Internal HSM management         | manage HSM requests from one storage tier to another                             | done        |
-| Disaster recovery               | recovering the database and information about objects and such after a failure   | not started |
-| RAO implementation              | take into account the Recommended Access Order on tapes                          | not started |
-| Server-client                   | allow remote commands to be executed on a Phobos node                            | not started |
+| rbh-fsevents parallelization | Parallelize fsevents enrichment and insertion in the mirror system | ongoing |
+| Policy Engine | Monitor the mirror system and automatically execute policies | ongoing |
+| rbh-undelete | Recreate deleted inodes from their archived content | ongoing |
+| SQLite plugin | New plugin for smaller scale database | ongoing |
+| Project ID support | Support project ID and project-related data | not started |
+| Error logging | Full logging of errors and proper reporting | not started |
+| Complete filter support | Implement all remaining GNU-find and Lustre filters | ongoing |
+| Metrology | Statistics reporting during and post execution | not started |
+| rbh-gc | Deletion of obsolete entries from the mirror system | not started |
