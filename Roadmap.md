@@ -1,8 +1,8 @@
-This page recapitulates our plan for the future of Phobos, in order of implementation:
+This page recapitulates our plan for the future of RobinHood4, in order of implementation:
 
 | Project  | Description  | Status  |
 |---|---|---|
-| Device fair share               | implement a mechanism for equal partitioning of requests between devices         | done        |
+| Policy Engine | implement a mechanism for equal partitioning of requests between devices         | done        |
 | Locate with compatibility check | check at locate if a host has compatible devices for the media the object is on  | done        |
 | Deprecated stats                | retrieve information about the number of deprecated objects on a medium          | design      |
 | Extent migration                | migrate extents from one medium to another                                       | done        |
