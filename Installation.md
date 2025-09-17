@@ -69,5 +69,5 @@ However, RobinHood4 has only been tested and used for RHEL8.8 and 9.4 platforms,
 
 For a basic usage of RobinHood4, the default configuration and installation will work perfectly fine, and you are ready for your [[First Steps]] with RobinHood4! 
 
-But if you want more fine tuning and advanced usage, go to the [[Configuration]] and [[Advanced usage]] sections instead.
+But if you want more fine tuning, go to the [[Configuration File]] section instead.
 
