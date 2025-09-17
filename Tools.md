@@ -1,5 +1,7 @@
 In this section we describe what the different tools of the RobinHood4 suite can provide and and how to use them.
 
+<img width="981" height="362" alt="image" alignment="center" src="https://github.com/user-attachments/assets/f1dbe62d-632b-45c3-9cd7-21ac162bbe41" />
+
 # `rbh-sync`
 
 As shown in the [[First Steps]] section, `rbh-sync` allows you to synchronize a storage system's metadata to a mirror system. It is done by first iterating through each entry in the source system, and then inserting each entry in the destination mirror.
