@@ -7,20 +7,20 @@ If you want to use RobinHood4, the basic installation process is described in th
 ## Dependencies
 
 For a basic usage with POSIX and MongoDB, here are the dependencies needed:
- - meson 
- - gcc 
- - g++ 
- - libyaml 
- - libyaml-devel 
- - check 
- - check-devel 
- - mongo-c-driver 
- - mongo-c-driver-devel 
- - mongo-c-driver-libs 
- - which 
- - mongodb-org 
- - bc 
- - sudo
+ - `meson`
+ - `gcc`
+ - `g++`
+ - `libyaml`
+ - `libyaml-devel`
+ - `check`
+ - `check-devel`
+ - `mongo-c-driver`
+ - `mongo-c-driver-devel`
+ - `mongo-c-driver-libs`
+ - `which`
+ - `mongodb-org`
+ - `bc`
+ - `sudo`
 
 ### MiniYAML
 
