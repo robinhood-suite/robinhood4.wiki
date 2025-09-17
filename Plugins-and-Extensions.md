@@ -12,6 +12,9 @@ There are currently 5 plugins available for use in RobinHood4, with some having 
  * MPI File
  * Hestia (deprecated)
 
+<img width="780" height="414" alignment="center" alt="image" src="https://github.com/user-attachments/assets/1611111c-74a7-40f6-b7f2-0f0a1474006a" />
+
+
 ## POSIX
 
 The POSIX plugin handles POSIX filesystems. It is a read-only plugin, and will retrieve the following information for each entry:           
