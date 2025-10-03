@@ -10,7 +10,7 @@ This command will create 16 processes that will iterate in parallel through the 
 
 # Database sharding
 
-The second solution is for the databases used to be sharded. It works mostly for the data synchronizing and query tools of RobinHood4 (`rbh-sync`, `rbh-fsevents`, `rbh-find` and `rbh-report`). The main example is with the MongoDB database, which provides significant upgrades to the performance of each tool when used with a sharded database. For more information about how to shard a MongoDB database, check their [documentation](https://www.mongodb.com/docs/manual/sharding/).
+The second solution is for the databases used to be sharded. The main example is with the MongoDB database, which provides significant upgrades to the performance of each tool when used with a sharded database. For more information about how to shard a MongoDB database, check their [documentation](https://www.mongodb.com/docs/manual/sharding/).
 
 For RobinHood4, while you can shard a database over multiple nodes, we found out that sharding a database over multiple servers on the *same* node already gives a large performance improvement. Therefore, even if you have a single node available, trying to shard the MongoDB database on it may already be worth it.
 
