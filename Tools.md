@@ -6,7 +6,7 @@ In this section we describe what the different tools of the RobinHood4 suite can
 
 As shown in the [[First Steps]] section, `rbh-sync` allows you to synchronize a storage system's metadata to a mirror system. It is done by first iterating through each entry in the source system, and then inserting each entry in the destination mirror.
 
-The tool requires two URIs to work: a source system from which to examine and extract metadata from, and a destination system in which to copy the metadata. Therefore, you must use a system which can be read from as source, and a system that can be written to as destination. They can be the same one (for instance to do a snapshot of the Mongo database), but are generally a storage system and a database (for instance a POSIX system to a Mongo database).
+The tool requires two URIs to work: a source system from which to examine and extract metadata from, and a destination system in which to copy the metadata. Therefore, you must use a system which can be read from as source, and a system that can be written to as destination. They can be the same system (for instance to do a snapshot of the Mongo database), but the target location has to be different. Generally, the URIs correspond to a storage system and a database (for instance a POSIX system to a Mongo database).
 
 <!--
 By default, if an error occurs during an entry-related operation (i.e. not memory management or command usage), a log is outputted and the error is skipped over, so as to not stop a potentially long synchronization of a large system. This behaviour can however be changed by using the `--no-skip` flag, so that the command fails at the first error encountered.
