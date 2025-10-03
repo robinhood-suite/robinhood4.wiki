@@ -1,12 +1,12 @@
 RobinHood4
 ==========
 
-Robinhood Policy Engine is a versatile suite of tools to manage contents of large storage systems. It maintains a replicate of storage system medatada in a database that can be queried at will. It makes it possible to schedule mass action on storage entries by defining attribute-based policies, provides fast 'find' enhanced clone, gives to administrators an overall view of storage system contents through its command line tools.
+Robinhood Policy Engine is a versatile suite of tools to manage contents of large storage systems. It maintains a replicate of storage system medatada in a database that can be queried at will. It makes it possible to schedule mass action on storage entries by defining attribute-based policies, provides fast 'find' enhanced clone, and gives to administrators an overall view of storage system contents through its command line tools.
 It supports any POSIX filesystem, implements advanced features for [Lustre](https://wiki.lustre.org/Main_Page) filesystems (list/purge files per OST or pool, read MDT changelogs...) and S3 (https://aws.amazon.com/s3/) .
 
 Originally developped for HPC, it has been designed to be efficient for large systems with millions of entries and petabytes of data. But of course, you can take benefits of all its features for managing smaller systems, like '/tmp' filesystems of workstations.
 
-This wiki here pertains to the version 4 of the suite, with version 3 being available at [RobinHood](https://github.com/cea-hpc/robinhood).
+This wiki here pertains to the version 4 of the suite. The version 3 being available at [RobinHood](https://github.com/cea-hpc/robinhood).
 
 Robinhood is distributed under the GNU LGPL Licence.
 
@@ -31,7 +31,7 @@ To refer to your system resources, all tools use at least one URI. Check the [[M
  - Learn more about each [[Tools]] and the [[Plugins and Extensions]] to use them with
  - Understand RobinHood4's [[Configuration File]]
  - Check the [[Improve Performance]] section to get better results out of RobinHood4
- - If you have questions and need answers, check the [[Troubleshoot]]
+ - If you have questions and need answers, check the [[Troubleshoot]] section
  - If you are a developer and want to start contributing to RobinHood4, see the [[Developer Quickstart]]
  - To get familiarized with RobinHood4, check the [[Examples]]
  - Finally, check the [[Roadmap]] section for information about our next development plans and the [designs directory](https://github.com/robinhood-suite/robinhood4/tree/main/designs) for their implementation plans
