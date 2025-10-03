@@ -26,7 +26,7 @@ This basically tells Mongo to print out all information available in the `entrie
 
 # Querying the mirror system
 
-You can now querry this mirror system using the `rbh-find` command (which is a close clone of [GNU's find](https://man7.org/linux/man-pages/man1/find.1.html) command) and the URI of the same database:
+You can now query this mirror system using the `rbh-find` command (which is a close clone of [GNU's find](https://man7.org/linux/man-pages/man1/find.1.html) command) and the URI of the same database:
 ```
 $ rbh-find rbh:mongo:test_database
 /
