@@ -55,8 +55,7 @@ They are:
  * For directories and regular files:                                           
    * MDT index                                                                  
  * For directories:                                                             
-   * MDT count                                                                  
-   * MDT index                                                                  
+   * MDT count                                                                   
    * MDT hash type                                                              
    * MDT hash flags                                                             
  * For each entry that isn't a symbolic link:                                      
