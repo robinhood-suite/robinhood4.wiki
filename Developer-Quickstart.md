@@ -24,7 +24,7 @@ For a basic usage with POSIX and MongoDB, here are the dependencies needed:
 
 ### MiniYAML
 
-MiniYAML is an additional dependency required, but unavailable in the normal repositories.
+MiniYAML is a required dependency required, but unavailable in the standard repositories like AlmaLinux or EPEL repos.
 To install it, either download it from the [Ocean repository](https://ocean.eupex.eu/download/) or compile the [library](https://github.com/robinhood-suite/miniyaml) and install it.
 
 ## Compilation
