@@ -2,7 +2,7 @@
 
 **Unable to load backend plugin: failed to load library 'librbh-XXX.so': librbh-XXX.so: cannot open shared object file: No such file or directory**
 
-This issue occurs because RobinHood4 fails to `dlopen` the library corresponding to the backend requested. By default, when installed, the libraries are put in the `/usr/lib64` directory. So first, check the libraries are there. If they are not, then either they haven't been installed properly, and you might want to uninstall/reinstall the package, or they are located elsewhere. Locate where they are, and then either move them or add that location to the `LD_LIBRARY_PATH`. The libraries should now be detected properly.
+This issue occurs because RobinHood4 fails to `dlopen` the library corresponding to the requested backend. By default, when installed, the libraries are put in the `/usr/lib64` directory. So first, check the libraries are there. If they are not, then either they haven't been installed properly, and you might want to uninstall/reinstall the package, or they are located elsewhere. Locate where they are, and then either move them or add that location to the `LD_LIBRARY_PATH`. The libraries should now be detected properly.
 
 # No suitable servers found
 
