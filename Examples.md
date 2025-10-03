@@ -1,5 +1,6 @@
 All of these examples are run using the default configuration file and backends available in it.
 The IDs and binary values have been removed for readability's sake.
+For the Lustre examples, we use the Hierarchical Storage Management feature, which allows us to archive data in backends for long-duration safekeeping. If you do not have this feature set up or do not know how to use it, just ignore the related lines. 
 
 # `rbh-sync`
 
