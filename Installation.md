@@ -1,7 +1,7 @@
 # Prerequisites
 
 We will detail here the most basic usage of RobinHood4, using a POSIX filesystem and a database.
-Other storage systems and databases are usable, and are explained in the [[Plugins and Extensions]] section, but we will focus on POSIX/database usage for now.
+Other storage systems and databases are usable, and are explained in the [[Plugins and Extensions]] section.
 
 ## Database
 
