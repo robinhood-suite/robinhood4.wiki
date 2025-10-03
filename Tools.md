@@ -62,7 +62,7 @@ The tool requires 2 URIs: one from which to read events, and another containing 
 
 ## The source
 
-This is where the events are retrieved from. Currently, only two plugins have readable source events: the Hestia events and the Lustre changelogs. In both cases, the tool reads each event from the source, convert them to a new entry (according to the information the event provides), and sends the entry to the next part of the tool.
+This is where the events are retrieved from. Currently, only one plugin has readable source events: the Lustre changelogs. In both cases, the tool reads each event from the source, convert them to a new entry (according to the information the event provides), and sends the entry to the next part of the tool.
 
 The source from which to read events should be specified to the tool with a URI, but with a special schema `src`, since they aren't events created by RobinHood4:
 ```
