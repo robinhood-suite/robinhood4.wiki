@@ -36,7 +36,7 @@ If not provided, the value of `INT32_MAX` is used instead.
 
 There is one parameter available for the POSIX plugin.
 
-### xattrs map
+### Extended attributes map
 
 This parameter defines how [extended attributes](https://man7.org/linux/man-pages/man7/xattr.7.html) should be read by the POSIX plugin. Using the xattr API, the type of an extended attribute cannot be obtained, and since RobinHood4 cannot guess it, this map is necessary to specify how each and every extended attribute should be recorded. This allows that extended attribute to be queried later.
 ```
