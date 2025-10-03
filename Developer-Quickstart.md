@@ -36,7 +36,7 @@ meson -C builddir compile
 
 Additional options can be given to the `setup` command to enable or disable certain plugins with a starting `-D`:
 ```
-meson setup -Dlustre=enabled -Ds3=enabled --prefix"/usr" builddir
+meson setup -Dlustre=enabled -Ds3=enabled --prefix="/usr" builddir
 ```
 
 # Testing
@@ -65,4 +65,21 @@ meson test --suite=rbh-find
 You can install the suite after compiling the main repository by running:
 ```
 meson -C builddir install
+```
+
+# Packaging and generating RPMs
+
+We have added a default specfile for packaging and generating RPMs.
+It currently packages with Lustre by default, and MFU/Hestia can be added.
+
+You can generate the RPMs with the following command:
+```
+meson -C builddir compile rpm
+```
+
+To enable/disable certain options, you have to specify during the `meson setup` the corresponding option.
+For instance, to build a RPM with MFU enabled, do the following:
+```
+meson setup -Dmfu=enabled --prefix="/usr" builddir-for-mfu-rpm
+meson -C builddir-for-mfu-rpm compile rpm
 ```
