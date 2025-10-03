@@ -84,7 +84,12 @@ The Retention extension for POSIX is focused on the retention feature of RobinHo
 
 The POSIX plugin also has a special kind of extension: iterators. They are responsible for browsing the filesystem and providing the POSIX plugin with each entry found. The iterators otherwise do not interact with data whatsoever.
 
-There are currently 2 iterators available: [FTS](https://man7.org/linux/man-pages/man3/fts_set.3.html) and [mpiFileUtils](https://mpifileutils.readthedocs.io/en/latest/index.html). FTS is available by default with RobinHood 4, and the mpiFileUtils iterator is available only if the dependency is available.
+There are currently 2 iterators available: [FTS](https://man7.org/linux/man-pages/man3/fts_set.3.html) and [mpiFileUtils](https://mpifileutils.readthedocs.io/en/latest/index.html). FTS is available by default with RobinHood 4, and the mpiFileUtils iterator is available only if the following dependencies are available:
+ * openmpi                                                                     
+ * openmpi-devel                                                               
+ * pmix                                                                        
+ * bzip2-devel                                                                 
+ * openssl-devel   
 
 ## Mongo
 
