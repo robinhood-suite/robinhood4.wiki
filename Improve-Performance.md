@@ -1,8 +1,8 @@
-There are a multiple solutions to improve the performance of RobinHood4 overall.
+There are multiple solutions to improve the performance of RobinHood4 overall.
 
 # MpiFileUtils (MFU)
 
-The first and main one is to use mpiFileUtils for iterating over filesystems with `rbh-sync`. It will use MPI software to allow multiple processes on the same node or on distant nodes to properly communicate and iterate through the mount point given faster. To use MFU, you must use the `mpirun` command (check the [mpiFileUtils documentation](https://mpifileutils.readthedocs.io/en/latest/index.html) to know how to install it) before `rbh-sync`, and use an appropriate backend (by default, `posix-mpi` or `lustre-mpi`).
+The first and main one is to use mpiFileUtils for iterating over filesystems with `rbh-sync`. It will use the [OpenMPI software](https://www.open-mpi.org/) to allow multiple processes on the same node or on distant nodes to properly communicate and iterate through the mount point given faster. To use MFU, you must use the `mpirun` command (check the [mpiFileUtils documentation](https://mpifileutils.readthedocs.io/en/latest/index.html) to know how to install it) before `rbh-sync`, and use an appropriate backend (by default, `posix-mpi` or `lustre-mpi`).
 ```
 mpirun -np 16 rbh-sync rbh:lustre-mpi:/mnt/lustre rbh:mongo:blob
 ```
