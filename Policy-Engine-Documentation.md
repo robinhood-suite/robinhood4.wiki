@@ -204,8 +204,6 @@ declare_policy(
 
 Each policy declaration includes several key components.
 
----
-
 #### `name` (mandatory)
 
 A unique string identifier for the policy. Used to reference and manage the policy within the configuration and the CLI.
@@ -363,7 +361,7 @@ Define Python functions in your configuration file to implement custom logic.
   )
   ```
 
-> **Note:** You can set `action = None` to explicitly ignore certain entries. This is especially useful when using [rules](#-rules-optional) in your policies to skip specific files or directories based on custom conditions.
+> **Note:** You can set `action = None` to explicitly ignore certain entries. This is especially useful when using [rules](#rules-optional) in your policies to skip specific files or directories based on custom conditions.
 
 ---
 
@@ -510,7 +508,7 @@ Policies are executed in the order provided.
 
 ## Practical workflow (manual execution)
 
-1. Synchronize metadata to the backend (`rbh-sync` / `rbh-fsevents`) so policies evaluate up-to-date entries.
+1. Synchronize metadata to the backend ([`rbh-sync`](Tools.md#rbh-sync) / [`rbh-fsevents`](Tools.md#rbh-fsevents)) so policies evaluate up-to-date entries.
 2. Prepare/update your policy config file.
 3. Run one policy first to validate behavior with log action.
 4. Run multiple policies once individual behavior is confirmed.
