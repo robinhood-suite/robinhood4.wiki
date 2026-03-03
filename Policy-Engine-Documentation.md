@@ -460,6 +460,63 @@ This policy defines file cleanup in the scratch filesystem by:
 - Ignoring files owned by `root` or `nfsnobody`, as well as files in `work` or `somegroup` fileclasses.
 - Cleaning up files older than 60 days based on last access.
 
+# Using `rbh-policy` CLI (manual mode)
+
+This section focuses on the classic `rbh-policy` command in manual mode (no daemon/systemd workflow).
+
+## Command syntax
+
+The currently implemented CLI entry point is:
+
+```bash
+rbh-policy run <fs_name> <policy1[,policy2,...]>
+```
+
+- `run`: executes one or more declared policies immediately.
+- `fs_name`: configuration selector (filesystem name or absolute config path).
+- `policy1[,policy2,...]`: comma-separated list of policy names to execute.
+
+## How configuration loading works
+
+`rbh-policy` loads configuration with the following rules:
+
+1. If `fs_name` is a simple name (no slash), it loads:
+ - `/etc/robinhood4.d/<fs_name>.py`
+2. If `fs_name` is an absolute path, it loads:
+ - `<absolute_path>` (You need to put the `.py` extension at the end of your path)
+3. Relative paths containing `/` are rejected.
+
+Examples:
+
+```bash
+# Load /etc/robinhood4.d/fs1.py
+rbh-policy run fs1 cleanup
+
+# Load /tmp/fs1.py (explicit extension)
+rbh-policy run /tmp/fs1.py cleanup
+```
+
+## Running one or multiple policies
+
+Run multiple policies in one command:
+
+```bash
+rbh-policy run fs1 cleanup,archive,log_only
+```
+
+> **Important:** policy names are split strictly on commas. Avoid spaces in the list (use `cleanup,archive`, not `cleanup, archive`).
+
+Policies are executed in the order provided.
+
+## Practical workflow (manual execution)
+
+1. Synchronize metadata to the backend (`rbh-sync` / `rbh-fsevents`) so policies evaluate up-to-date entries.
+2. Prepare/update your policy config file.
+3. Run one policy first to validate behavior with log action.
+4. Run multiple policies once individual behavior is confirmed.
+
+> **Current scope:** only `run` manual execution is documented here, because this reflects what is currently implemented and stable in the classic CLI path.
+
 # API Elements (Do Not Redefine)
 
 The following elements are provided by `rbhpolicy.config.core` and should **never** be redefined in your configuration:
