@@ -173,6 +173,12 @@ $ rbh-info rbh:mongo:test --count --size
 2.08 KB
 ```
 
+# `rbh-policy`
+
+`rbh-policy` allows you to execute policy-driven actions based on metadata indexed by RobinHood4. It uses a Python configuration file to define fileclasses, policies, rules, triggers, and actions (built-in, shell, or custom Python functions).
+
+For full configuration syntax and detailed usage, see [[Policy Engine Documentation]].
+
 # Retention
 
 The last 2 tools are part of the retention feature, which currently only works for POSIX filesystems. It allows you to set a retention date on entries, which is then converted by `rbh-sync` or `rbh-fsevents` to an expiration date. With this, certain actions like archival or removal can be automatically done when entries expire.
