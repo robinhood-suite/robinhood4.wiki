@@ -10,7 +10,7 @@ This enables administrators to automate storage management tasks such as cleanup
 
 ## Overview
 
-A Policy Engine configuration file is a Python file that defines policies and file classes for the RobinHood Policy Engine. It must be loaded by the `rbh-policy` command or by the engine itself.
+A Policy Engine configuration file is a Python file that defines policies and file classes for the RobinHood Policy Engine. It must be loaded by `rbh-policy`.
 
 The configuration file contains three main elements:
 
