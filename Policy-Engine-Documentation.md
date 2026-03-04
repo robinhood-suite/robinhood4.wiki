@@ -371,7 +371,7 @@ Advanced trigger options:
 
 - **Multiple triggers**: provide as a list; the policy runs if **any** trigger is met.
 - **Combined conditions**: combine trigger conditions with `&`.
-- **Controlled execution**: use `ControlledTrigger(start=<expr>, stop=<expr>)` to gradually start and stop a policy based on thresholds.
+- **Controlled execution**: use `ControlledTrigger(start=<expr>, stop=<expr>)` to start and stop a policy based on two distinct thresholds.
 
 ---
 
