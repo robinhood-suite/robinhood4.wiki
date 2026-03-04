@@ -6,16 +6,6 @@ Policies describe selection criteria that target specific storage elements using
 
 This enables administrators to automate storage management tasks such as cleanup, archiving, data movement, logging, or custom processing within the RobinHood4 environment.
 
-# Requirements
-
-To use the RobinHood Policy Engine, the following components must be available and properly configured:
-
-- A working RobinHood4 installation with its required dependencies.
-- A supported storage backend by RBH4.
-- Access to the target filesystem on which policies will operate.
-
-The Policy Engine operates on metadata indexed by RBH4. Therefore, the filesystem must be properly synchronized before policies can be evaluated and executed reliably.
-
 # Policy Engine Configuration File Structure
 
 ## Overview
