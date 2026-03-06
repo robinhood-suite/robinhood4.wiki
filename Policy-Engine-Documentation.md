@@ -222,7 +222,7 @@ Specifies the function or command to execute when the policy applies. RobinHood 
 
 ##### 1. Predefined RobinHood API Functions
 
-These built-in actions are provided by the Policy Engine:
+These built-in actions are provided by the Policy Engine and are accessed through the action namespace:
 
 - **`log`**: Logs matching entries without modifying data. Useful for auditing, testing, or dry-run policies.
 
@@ -231,7 +231,7 @@ These built-in actions are provided by the Policy Engine:
     declare_policy(
         name = "audit_large_files",
         target = (Type == "f") & (Size >= "100GB"),
-        action = "log",
+        action = action.log,
         trigger = Periodic("daily")
     )
     ```
@@ -253,7 +253,7 @@ These built-in actions are provided by the Policy Engine:
     declare_policy(
         name = "cleanup_old_files",
         target = (Type == "f") & (LastAccess > "180d"),
-        action = "delete",
+        action = action.delete,
         trigger = Periodic("daily")
     )
     ```
@@ -271,7 +271,7 @@ These built-in actions are provided by the Policy Engine:
     declare_policy(
         name = "cleanup_with_empty_dirs",
         target = (Type == "f") & (LastAccess > "365d"),
-        action = "delete",
+        action = action.delete,
         parameters = {
             "remove_empty_parent": True,
             "remove_parents_below": "archive"
