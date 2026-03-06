@@ -30,6 +30,11 @@ from rbhpolicy.config.core import *
 
 This import provides access to the Policy Engine API. It is mandatory; without it, the configuration cannot use the provided functions and classes.
 
+> **Note:** This is the recommended import style for simplicity.  
+> However, you may also use `import rbhpolicy.config.core as rbh`.  
+>This can help distinguish API symbols from your own variables or functions.
+In that case, remember to prefix all API elements with the chosen module alias
+(e.g., `rbh.action.delete`, `rbh.action.log`, `rbh.Periodic`, `rbh.declare_policy`, etc.).
 ## Global Configuration Block
 
 The `config()` function defines the global configuration for the Policy Engine.
@@ -450,7 +455,7 @@ This policy defines file cleanup in the scratch filesystem by:
 
 # Using `rbh-policy` CLI (manual mode)
 
-This section focuses on the classic `rbh-policy` command in manual mode (no daemon/systemd workflow).
+This section focuses on the `rbh-policy` command in manual mode (no daemon/systemd workflow).
 
 ## Command syntax
 
@@ -503,12 +508,11 @@ Policies are executed in the order provided.
 3. Run one policy first to validate behavior with log action.
 4. Run multiple policies once individual behavior is confirmed.
 
-> **Current scope:** only `run` manual execution is documented here, because this reflects what is currently implemented and stable in the classic CLI path.
+> **Current scope:** only `run` manual execution is documented here, because this reflects what is currently implemented and stable in the CLI.
 
 # API Elements (Do Not Redefine)
 
-The following elements are provided by `rbhpolicy.config.core` and should **never** be redefined in your configuration:
-
+The following elements are provided by `rbhpolicy.config.core` and are imported directly into your global namespace when using `from rbhpolicy.config.core import *`. In this case, you must not redefine any of the following names in your configuration, as doing so would silently override the API elements:
 - `config()`: define global engine parameters.
 - `declare_policy()`: declare new policies.
 - `Rule`: define rules for policies.
