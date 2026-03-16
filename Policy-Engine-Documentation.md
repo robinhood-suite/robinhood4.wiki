@@ -363,14 +363,32 @@ Define Python functions in your configuration file to implement custom logic.
 #### `trigger` (mandatory) DRAFT: work in progress
 
 Condition under which the policy is automatically executed.
+Robinhood supports several trigger families: **time‑based**, **metrics‑based**, and **composed** triggers.
+
+#### Time‑based triggers
+
+##### **Periodic(freq)**
+Runs the policy at a fixed interval.
+
+Examples:
+- `Periodic("1m")` — every minute
+- `Periodic("1h")` — hourly
+- `Periodic("1d")` — daily
+- `Periodic("7d")` — weekly
+- `Periodic("30d")` — monthly
+
+##### **Scheduled(datetime)**
+Runs the policy at a specific date and time.
+
+Example:
+- `Scheduled("2025-06-01 03:00")`
+
+#### Metrics‑based triggers
 
 Common trigger types:
 
 - **User-based**: `UserFileCount("user42") > 1_000_000`
 - **System metrics**: `GlobalSizePercent > "90%"`
-- **Scheduling**:
-  - `Periodic("daily")` (run daily)
-  - `Scheduled("2025-06-01 03:00")` (run at a specific time)
 
 Advanced trigger options:
 
