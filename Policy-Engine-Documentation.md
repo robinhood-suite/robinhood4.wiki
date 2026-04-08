@@ -230,26 +230,33 @@ Specifies the function or command to execute when the policy applies. RobinHood 
 These built-in actions are provided by the Policy Engine and are accessed through the action namespace:
 
 - **`log`**: Logs matching entries without modifying data. Useful for auditing, testing, or dry-run policies.
-
+  
+  The 'log' action requires a mandatory parameters:
+  ```python
+  parameters = {
+      "format": "<format_string>"
+  }
+  ```
+  The format string controls exactly what appears in the log output.
+  It may contain directives (e.g. %p, …) that are expanded using information provided by the backend and its extensions.
   - **Example**:
     ```python
     declare_policy(
         name = "audit_large_files",
         target = (Type == "f") & (Size >= "100GB"),
         action = action.log,
-        trigger = Periodic("daily")
+        parameters = {
+            "format": "Path: %p, Size: %s"
+        },
+        trigger = Daily
     )
     ```
 
-  - **Output format**: `LogAction | path=<entry_path>, params=<action_params>`
-
   - **Example output**:
     ```
-    LogAction | path=archived/2024/file1.tar.gz, params={"owner": "admin", "audit_level": "high"}
-    LogAction | path=temp/cache.tmp, params={"retention_days": 30}
+    LogAction | Path: archived/2024/file1.tar.gz, Size: 102400MB
+    LogAction | Path: temp/cache.tmp, Size: 512MB
     ```
-
-  - **Backend-specific behavior**: On Lustre backends, the file identifier (FID) is also displayed in the output.
 
 - **`delete`**: Removes storage elements (empty directories as well) permanently from the filesystem.
 
